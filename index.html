@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101c2c">
+  <title>Захар Васьковский — Senior Backend-разработчик (Go, .NET)</title>
+  <meta name="description" content="Резюме Захара Васьковского. Senior Backend-разработчик на Go и .NET, финтех, высоконагруженные сервисы. Минск, удалённая работа.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Захар Васьковский — Senior Backend-разработчик">
+  <meta property="og:description" content="Go и .NET, финтех и высоконагруженные сервисы. Минск, удалённая работа.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16263a;
+      --muted: #46596f;
+      --line: #cbd6e1;
+      --paper: #f5f8fb;
+      --navy: #101c2c;
+      --navy-text: #eaf3ff;
+      --navy-muted: #b5c8dc;
+      --blue: #1252b0;
+      --cyan: #92dbff;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      font-size: 100%;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    h1, h2, h3, h4, p, dl, dd { margin: 0; }
+    ul { margin: 0; padding-inline-start: 1.15em; }
+    li + li { margin-block-start: .55rem; }
+    li::marker { color: var(--blue); }
+    a { color: var(--blue); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .14em; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #377ef0; outline-offset: 4px; }
+    section[id], footer[id] { scroll-margin-block-start: 1.25rem; }
+
+    .wrap { inline-size: min(100% - 3rem, 72rem); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: .8rem;
+      left: .8rem;
+      z-index: 1;
+      padding: .5rem .85rem;
+      transform: translateY(-160%);
+      color: var(--navy);
+      background: white;
+    }
+    .skip:focus { transform: none; }
+
+    .hero {
+      color: var(--navy-text);
+      background-color: var(--navy);
+      background-image: radial-gradient(ellipse at 87% 37%, #24516b 0%, transparent 52%);
+    }
+    .topbar {
+      min-block-size: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      border-block-end: 1px solid #cfe8ff30;
+    }
+    .monogram {
+      display: grid;
+      place-items: center;
+      inline-size: 2.45rem;
+      block-size: 2.45rem;
+      border: 1px solid #8bc6eb80;
+      border-radius: .55rem;
+      color: var(--cyan);
+      font-size: .9rem;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.45rem; }
+    .nav a { color: var(--navy-muted); font-size: .9rem; text-decoration: none; }
+    .nav a:hover { color: white; text-decoration: underline; }
+
+    .intro { padding-block: clamp(3rem, 7vw, 6.4rem) clamp(2.5rem, 6vw, 5rem); }
+    .role { color: var(--cyan); font-size: clamp(1.05rem, 2.5vw, 1.45rem); font-weight: 650; }
+    h1 {
+      margin-block: .45rem .8rem;
+      font-size: clamp(2.65rem, 7.7vw, 6.25rem);
+      line-height: 1.04;
+      letter-spacing: -.062em;
+      font-weight: 760;
+    }
+    .location { color: var(--navy-muted); font-size: 1rem; }
+    .summary { max-inline-size: 46rem; margin-block: 1.35rem 1.65rem; font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.7rem;
+      padding: .45rem .9rem;
+      border: 1px solid #b5cde186;
+      border-radius: .5rem;
+      color: var(--navy-text);
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 620;
+      font-size: .92rem;
+    }
+    .action:hover { background: #e1f3ff18; }
+    .action.primary { color: var(--navy); background: var(--cyan); border-color: var(--cyan); }
+    .action.primary:hover { background: #c1eaff; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block-start: 1px solid #cfe8ff30;
+    }
+    .metric { padding-block: 1.25rem 1.65rem; padding-inline-end: 1rem; }
+    .metric + .metric { border-inline-start: 1px solid #cfe8ff30; padding-inline-start: 1.45rem; }
+    .metric dt { color: var(--cyan); font-size: clamp(1.65rem, 4vw, 2.6rem); font-weight: 750; line-height: 1.2; }
+    .metric dd { max-inline-size: 23ch; margin-block-start: .25rem; color: var(--navy-muted); font-size: .9rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+      gap: clamp(2rem, 4vw, 4.25rem);
+      padding-block: clamp(2.7rem, 6vw, 5rem);
+      align-items: start;
+    }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); line-height: 1.14; letter-spacing: -.04em; }
+    .section-heading { padding-block-end: .85rem; border-block-end: 2px solid var(--ink); }
+    .job { padding-block: 1.6rem 1.9rem; border-block-end: 1px solid var(--line); }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
+    h3 { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.2; letter-spacing: -.03em; }
+    .dates { color: var(--blue); font-size: .9rem; font-weight: 700; }
+    .position { margin-block-start: .4rem; font-weight: 680; }
+    .context { margin-block: .2rem .95rem; color: var(--muted); font-size: .94rem; }
+    .project { margin-block-start: 1.2rem; }
+    .project h4 { margin-block-end: .3rem; font-size: 1.04rem; line-height: 1.35; }
+    .project p + p { margin-block-start: .45rem; }
+    .stack { margin-block-start: 1.1rem; color: var(--muted); font-size: .93rem; }
+    .stack strong { color: var(--ink); }
+
+    .sidebar section + section { margin-block-start: 2.2rem; }
+    .sidebar h2 { font-size: 1.55rem; }
+    .skills { margin-block-start: .35rem; }
+    .skill-group { padding-block: .8rem; border-block-end: 1px solid var(--line); }
+    .skill-group dt { font-weight: 710; }
+    .skill-group dd { margin-block-start: .22rem; color: var(--muted); font-size: .93rem; }
+    .school { margin-block-start: .8rem; font-weight: 680; }
+    .degree { margin-block-start: .4rem; color: var(--muted); }
+    .languages p { margin-block-start: .55rem; }
+
+    .footer { background: var(--navy); color: var(--navy-text); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 2rem; }
+    .footer h2 { font-size: 1.4rem; }
+    .footer p { color: var(--navy-muted); margin-block-start: .25rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+    .footer a { color: var(--cyan); }
+    .email { overflow-wrap: anywhere; }
+
+    @media (max-width: 62rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 2.4rem; }
+      .sidebar section:first-child { grid-row: span 2; }
+      .sidebar section + section { margin-block-start: 0; }
+    }
+
+    @media (max-width: 37rem) {
+      .wrap { inline-size: calc(100% - 2rem); }
+      .topbar { min-block-size: 4rem; gap: .5rem 1rem; }
+      .nav { gap: .2rem .85rem; }
+      .nav a { padding-block: .25rem; }
+      .nav .contacts-link { display: none; }
+      h1 { max-inline-size: 11ch; }
+      .metrics { grid-template-columns: minmax(0, 1fr); }
+      .metric, .metric + .metric {
+        display: grid;
+        grid-template-columns: minmax(5.5rem, 1fr) minmax(0, 2fr);
+        align-items: center;
+        gap: .5rem;
+        padding: .7rem 0;
+        border-inline-start: 0;
+      }
+      .metric + .metric { border-block-start: 1px solid #cfe8ff30; }
+      .metric:last-child { padding-block-end: 1.15rem; }
+      .metric dd { margin: 0; }
+      .sidebar { display: block; }
+      .sidebar section + section { margin-block-start: 1.75rem; }
+    }
+
+    @media print {
+      @page { margin: 15mm; }
+      :root { font-size: 10.5pt; }
+      body, .hero, .footer { color: #141414; background: white; }
+      .wrap { inline-size: 100%; }
+      .topbar, .skip, .actions, .footer { display: none; }
+      .intro { padding-block: 0 .75rem; }
+      h1 { font-size: 2.5rem; max-inline-size: none; }
+      .role, .location, .metric dt, .metric dd, .dates { color: #303030; }
+      .summary { margin-block: .6rem; }
+      .metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-block-start: 1px solid #aaa; }
+      .metric, .metric + .metric { display: block; padding: .45rem 0; border: 0; }
+      .metric dt { font-size: 1.35rem; }
+      .layout { display: block; padding-block: 1.1rem 0; }
+      .job { padding-block: .85rem; }
+      .sidebar { display: block; margin-block-start: 1.2rem; }
+      .sidebar section + section { margin-block-start: 1rem; }
+      h2, h3, h4 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      .screen-contact { display: block; margin-block-start: .6rem; overflow-wrap: anywhere; }
+    }
+    @media screen { .screen-contact { display: none; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#experience">Перейти к резюме</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="monogram" href="#top" aria-label="В начало резюме">ЗВ</a>
+        <nav class="nav" aria-label="Разделы резюме">
+          <a href="#experience">Опыт</a>
+          <a href="#skills">Навыки</a>
+          <a href="#education">Образование</a>
+          <a class="contacts-link" href="#contact">Контакты</a>
+        </nav>
+      </div>
+      <div class="intro">
+        <p class="role">Senior Backend-разработчик · Go и .NET</p>
+        <h1>Захар Васьковский</h1>
+        <p class="location">Минск · Удалённая работа</p>
+        <p class="summary">Более четырёх лет разрабатываю серверные системы для финтеха и криптопродуктов. Проектирую с нуля и довожу до стабильной работы под нагрузкой платёжные, торговые и событийные системы.</p>
+        <div class="actions">
+          <a class="action primary" href="https://t.me/panigirik">Telegram</a>
+          <a class="action" href="mailto:zaharvaskovskij78@gmail.com">Написать на email</a>
+          <a class="action" href="https://github.com/panigirik">GitHub</a>
+          <button class="action" type="button" onclick="window.print()">Печать / PDF</button>
+        </div>
+        <p class="screen-contact">@panigirik · zaharvaskovskij78@gmail.com · github.com/panigirik</p>
+      </div>
+      <dl class="metrics" aria-label="Результаты проектов">
+        <div class="metric"><dt>5 000+</dt><dd>транзакций в минуту на пике эквайринга</dd></div>
+        <div class="metric"><dt>25 000</dt><dd>пользователей торговой платформы</dd></div>
+        <div class="metric"><dt>$50 000</dt><dd>экономии в год на блокчейн-инфраструктуре</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 class="section-heading" id="experience-heading">Опыт работы</h2>
+
+      <article class="job" aria-labelledby="entrax-heading">
+        <header>
+          <div class="job-head"><h3 id="entrax-heading">Entrax Tech</h3><p class="dates">2025 — настоящее время</p></div>
+          <p class="position">Senior Backend-разработчик (Go, .NET)</p>
+          <p class="context">Финтех · ОАЭ, удалённо · Команда около 10 человек · Scrum</p>
+        </header>
+        <section class="project">
+          <h4>Oko — блокчейн-инфраструктура</h4>
+          <p>Заменил QuickNode собственными нодами TRON и BSC и индексатором на Go. История TRON хранится в ClickHouse и доступна за любой период. Экономия — $50 000 в год.</p>
+        </section>
+        <section class="project">
+          <h4>Цифровой эквайринг</h4>
+          <p>Разработал на .NET и MS SQL Server платформу приёма безналичных платежей для 40 компаний-клиентов. Пиковая нагрузка — более 5 000 транзакций в минуту.</p>
+        </section>
+        <section class="project">
+          <h4><a href="https://feesaver.com/">FeeSaver</a> — продажа энергии TRON</h4>
+          <p>Запустил Telegram-бота и сайт на .NET и MySQL. Клиенты переводят USDT без комиссии сети. Маржинальность продукта — 87%.</p>
+        </section>
+        <section class="project">
+          <h4><a href="https://usdtpull.com/">UsdtPull</a> и <a href="https://app.krasterpay.io/">KrasterPay</a> — криптопроцессинг</h4>
+          <ul>
+            <li>Автоматизировал отслеживание поступлений в TRON и BSC, оповещения о заморозке средств и перевод на холодные кошельки.</li>
+            <li>Встроил проверки AML и KYC через BitOK и Sumsub. Реализовал 10 видов подписанных вебхуков с атомарным сохранением, повторной доставкой и дедупликацией.</li>
+            <li>Вёл аудит безопасности и антифрод-аналитику. Капча, лимиты запросов и анализ трафика помогли остановить атаку массовых регистраций.</li>
+            <li>Защитил админ-панель и подтверждение выводов двухфакторной аутентификацией, шифрованием секретов и списком разрешённых IP-адресов.</li>
+          </ul>
+        </section>
+        <section class="project">
+          <h4>Инфраструктура и команда</h4>
+          <p>Перенёс CI/CD с платного GitHub Actions на GitLab с собственным агентом. Сократил время выкладки с 30 до 5 минут. Помог младшему .NET-разработчику вырасти до middle за год.</p>
+        </section>
+        <p class="stack"><strong>Стек.</strong> Go, C#/.NET, TRON, BSC, MS SQL Server, PostgreSQL, MySQL, ClickHouse, NATS JetStream, Redis, Docker, Kubernetes, GitLab CI/CD.</p>
+      </article>
+
+      <article class="job" aria-labelledby="defence-heading">
+        <header>
+          <div class="job-head"><h3 id="defence-heading">Defence Investments</h3><p class="dates">2023 — 2025</p></div>
+          <p class="position">Backend-разработчик (.NET)</p>
+          <p class="context">Аутсорс-разработка криптопродуктов · США, удалённо · Команда около 10 человек · Scrum</p>
+        </header>
+        <section class="project">
+          <h4><a href="https://secura.finance/">Secura</a> — спотовая торговля и бессрочные фьючерсы</h4>
+          <ul>
+            <li>Разработал торговый движок для 25 000 пользователей на PostgreSQL и RabbitMQ. Обеспечил обработку ордеров, сделок и балансов без потерь и дублей при сбоях.</li>
+            <li>Настроил автоматическое хеджирование позиций клиентов встречными сделками на Hyperliquid. Реализовал запись сделок в собственном блокчейне на Cosmos SDK.</li>
+            <li>Внедрил голосового помощника на OpenAI API. Он подсказывает, какой актив купить, и открывает сделку после подтверждения пользователя. Добавил социальную ленту трейдеров.</li>
+            <li>Проводил нагрузочные тесты и аудиты безопасности. На пике 95% запросов к критичным сервисам выполнялись быстрее 4 мс, 99% — быстрее 12 мс.</li>
+            <li>Перевёл торговый сервис в Kubernetes с автомасштабированием. Добавил в CI/CD сквозные тесты и проверку производительности при каждом изменении.</li>
+          </ul>
+        </section>
+        <section class="project">
+          <h4><a href="https://brics-invest.club/">BRICS Invest</a> — инвестиционная платформа</h4>
+          <p>Автоматизировал выплаты на кошельки через смарт-контракт в BNB Smart Chain. Снизил расходы на сетевые комиссии со $140 до $15 в месяц благодаря автоматическому распределению средств для оплаты газа.</p>
+          <p>Подключил покупку криптовалюты через Bybit и проверку личности через Didit внутри платформы.</p>
+        </section>
+        <section class="project">
+          <h4><a href="https://lop.cx/">League of Predictors</a> — платформа спортивных прогнозов</h4>
+          <p>С нуля спроектировал и запустил 12 микросервисов за API Gateway на RabbitMQ и MassTransit. Реализовал подбор соперников, подключил данные матчей в реальном времени через Sportmonks, игровые предметы в виде NFT и криптоплатежи через NowPayments.</p>
+        </section>
+        <p class="stack"><strong>Стек.</strong> C#/.NET, ASP.NET Core, PostgreSQL, RabbitMQ, MassTransit, Hyperliquid API, OpenAI API, Cosmos SDK, BSC, Docker, Kubernetes, xUnit.</p>
+      </article>
+
+      <article class="job" aria-labelledby="grossman-heading">
+        <header>
+          <div class="job-head"><h3 id="grossman-heading">Grossman Foundry</h3><p class="dates">2022 — 2023</p></div>
+          <p class="position">Backend-разработчик (.NET)</p>
+          <p class="context">Стартап, социальная сеть · Россия, удалённо · Команда около 10 человек · Kanban</p>
+        </header>
+        <ul>
+          <li>Спроектировал backend из 6 микросервисов на gRPC и RabbitMQ. Одна регистрация создавала аккаунт сразу в трёх сервисах.</li>
+          <li>Реализовал личные и групповые чаты со статусом «в сети» на SignalR.</li>
+          <li>Построил рекомендации людей и постов на ML.NET. Подготавливал ленты «топ» и «новое» фоновыми задачами и отдавал их из кэша.</li>
+          <li>Добавил проверку изображений и антивирус ClamAV перед загрузкой файлов в хранилище.</li>
+          <li>Написал C# Source Generators для служебных полей и конфигурации таблиц. Сократил объём шаблонного кода примерно на 20%.</li>
+        </ul>
+        <p class="stack"><strong>Стек.</strong> C#/.NET, gRPC, RabbitMQ, MassTransit, PostgreSQL, MongoDB, Garnet, SignalR, ML.NET, Docker.</p>
+      </article>
+    </section>
+
+    <aside class="sidebar" aria-label="Навыки, образование и языки">
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 class="section-heading" id="skills-heading">Навыки</h2>
+        <dl class="skills">
+          <div class="skill-group"><dt>Backend</dt><dd>Go, C#, .NET, ASP.NET Core, EF Core, GORM, gRPC, REST API, MassTransit, MediatR, SignalR, xUnit, .NET Aspire</dd></div>
+          <div class="skill-group"><dt>Данные и брокеры</dt><dd>PostgreSQL, MS SQL Server, MySQL, MongoDB, Redis, ClickHouse, Elasticsearch, S3, RabbitMQ, NATS JetStream</dd></div>
+          <div class="skill-group"><dt>DevOps и наблюдаемость</dt><dd>Docker, Kubernetes, Git, GitLab CI/CD, Azure DevOps, TeamCity, Prometheus, Grafana, OpenTelemetry, Kibana</dd></div>
+          <div class="skill-group"><dt>Архитектура</dt><dd>Микросервисы, событийная архитектура, CQRS, Saga, идемпотентность, повторная обработка, DLQ, высокие нагрузки, нагрузочное тестирование, аудит безопасности</dd></div>
+          <div class="skill-group"><dt>Финтех и блокчейн</dt><dd>Цифровой эквайринг, платёжные шлюзы, криптобиржи, KYC/AML (Sumsub, BitOK, Didit, Crystal Intelligence), антифрод, TRON, EVM, BNB Smart Chain, Cosmos SDK, Hyperliquid, OpenAI API</dd></div>
+        </dl>
+      </section>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 class="section-heading" id="education-heading">Образование</h2>
+        <p class="school">Белорусский государственный университет информатики и радиоэлектроники (БГУИР)</p>
+        <p class="degree">Магистратура · Информатика и технологии программирования · 2025–2027, обучаюсь</p>
+      </section>
+      <section class="languages" aria-labelledby="languages-heading">
+        <h2 class="section-heading" id="languages-heading">Языки</h2>
+        <p><strong>Русский</strong> — родной</p>
+        <p><strong>Английский</strong> — B2</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer-inner">
+      <div><h2>Контакты</h2><p>Захар Васьковский · Минск</p></div>
+      <address class="footer-links">
+        <a class="email" href="mailto:zaharvaskovskij78@gmail.com">zaharvaskovskij78@gmail.com</a>
+        <a href="https://t.me/panigirik">Telegram @panigirik</a>
+        <a href="https://github.com/panigirik">GitHub</a>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>
